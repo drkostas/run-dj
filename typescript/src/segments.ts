@@ -33,18 +33,24 @@ export type ParsedStep =
   | { type?: string; duration_s?: number }
   | { type: "repeat"; repeat_count: number; children: ParsedStep[] };
 
-/** BPM and valence range per segment type. */
-export const BPM_DEFAULTS: Record<SegmentType, { min: number; max: number; valence_min: number; valence_max: number }> = {
-  warmup: { min: 100, max: 140, valence_min: 0.3, valence_max: 0.7 },
-  easy: { min: 125, max: 145, valence_min: 0.3, valence_max: 0.7 },
-  aerobic: { min: 125, max: 145, valence_min: 0.3, valence_max: 0.7 },
-  tempo: { min: 160, max: 180, valence_min: 0.1, valence_max: 0.5 },
-  interval: { min: 175, max: 195, valence_min: 0.0, valence_max: 0.4 },
-  vo2max: { min: 175, max: 195, valence_min: 0.0, valence_max: 0.4 },
-  recovery: { min: 125, max: 145, valence_min: 0.3, valence_max: 0.7 },
-  rest: { min: 80, max: 110, valence_min: 0.3, valence_max: 0.7 },
-  strides: { min: 160, max: 180, valence_min: 0.1, valence_max: 0.5 },
-  cooldown: { min: 60, max: 90, valence_min: 0.6, valence_max: 1.0 },
+/**
+ * BPM and valence range per segment type, and the lowest song energy (Spotify's 0 to 1 scale) the
+ * playlist algorithm aims for in that segment (`SegmentConfig.min_energy`).
+ */
+export const BPM_DEFAULTS: Record<
+  SegmentType,
+  { min: number; max: number; min_energy: number; valence_min: number; valence_max: number }
+> = {
+  warmup: { min: 100, max: 140, min_energy: 0.4, valence_min: 0.3, valence_max: 0.7 },
+  easy: { min: 125, max: 145, min_energy: 0.5, valence_min: 0.3, valence_max: 0.7 },
+  aerobic: { min: 125, max: 145, min_energy: 0.6, valence_min: 0.3, valence_max: 0.7 },
+  tempo: { min: 160, max: 180, min_energy: 0.75, valence_min: 0.1, valence_max: 0.5 },
+  interval: { min: 175, max: 195, min_energy: 0.85, valence_min: 0.0, valence_max: 0.4 },
+  vo2max: { min: 175, max: 195, min_energy: 0.85, valence_min: 0.0, valence_max: 0.4 },
+  recovery: { min: 125, max: 145, min_energy: 0.5, valence_min: 0.3, valence_max: 0.7 },
+  rest: { min: 80, max: 110, min_energy: 0.3, valence_min: 0.3, valence_max: 0.7 },
+  strides: { min: 160, max: 180, min_energy: 0.75, valence_min: 0.1, valence_max: 0.5 },
+  cooldown: { min: 60, max: 90, min_energy: 0.3, valence_min: 0.6, valence_max: 1.0 },
 };
 
 /** A step longer than this makes a repeat group "long": its step types are pooled across iterations. */
