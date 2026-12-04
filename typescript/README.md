@@ -49,7 +49,7 @@ The TS package also exposes the segment-based playlist scorer (`bpmQuality`,
 
 `cycle` (also `run-dj/cycle`) is the live DJ's decision core: `decideQueue` says whether to queue the next track and why, `bpmSearchTargets` gives the tempos a track search should cover (the target plus half and double tempo), and `selectNextTrack` picks from the candidates.
 
-`segments` (also `run-dj/segments`, since 0.6.0) is the segment model a run playlist is built against: segment types with their BPM and valence ranges, parsed workout steps to segments and repeat groups, and `segsForGenerate`, which decides which segments share a pool of songs. Ids come from the caller.
+`segments` (also `run-dj/segments`, since 0.6.0) is the segment model a run playlist is built against: segment types with their BPM and valence ranges and the lowest song energy each aims for (`min_energy`, since 0.7.0), parsed workout steps to segments and repeat groups, and `segsForGenerate`, which decides which segments share a pool of songs. Ids come from the caller.
 
 Changes are listed in [the CHANGELOG](https://github.com/drkostas/run-dj/blob/main/typescript/CHANGELOG.md).
 

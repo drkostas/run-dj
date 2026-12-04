@@ -14,6 +14,18 @@ describe("makeSegment", () => {
   });
 });
 
+describe("BPM_DEFAULTS", () => {
+  it("gives every segment type a minimum song energy, higher for harder work", () => {
+    for (const range of Object.values(BPM_DEFAULTS)) {
+      expect(range.min_energy).toBeGreaterThanOrEqual(0);
+      expect(range.min_energy).toBeLessThanOrEqual(1);
+    }
+    expect(BPM_DEFAULTS.interval.min_energy).toBeGreaterThan(BPM_DEFAULTS.tempo.min_energy);
+    expect(BPM_DEFAULTS.tempo.min_energy).toBeGreaterThan(BPM_DEFAULTS.easy.min_energy);
+    expect(BPM_DEFAULTS.easy.min_energy).toBeGreaterThan(BPM_DEFAULTS.cooldown.min_energy);
+  });
+});
+
 describe("parsedToItems", () => {
   it("expands a repeat into every iteration, with new ids after the first", () => {
     const [g] = parsedToItems([{ type: "repeat", repeat_count: 3, children: [{ type: "interval", duration_s: 180 }, { type: "recovery", duration_s: 90 }] }], id) as RepeatGroup[];

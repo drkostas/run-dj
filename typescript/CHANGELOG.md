@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+- `BPM_DEFAULTS` gives each segment type a `min_energy` as well, the lowest song energy the playlist algorithm aims for in that segment (`SegmentConfig.min_energy`). It ranges from 0.3 for rest and cooldown to 0.85 for intervals, so a caller building a segment's config no longer keeps its own table.
+
 ## 0.6.1
 
 - The npm package has a README (the npm page was empty), including the 0.6.0 additions.
