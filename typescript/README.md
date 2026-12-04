@@ -33,6 +33,8 @@ The Python original this was ported from was removed on 2026-09-11 (git history 
 npm install run-dj
 ```
 
+Versions newer than the one on npm are attached to this repository's [GitHub releases](https://github.com/drkostas/run-dj/releases) as the `npm pack` tarball. Install one by its URL, for example `npm install https://github.com/drkostas/run-dj/releases/download/v0.7.0/run-dj-0.7.0.tgz`.
+
 ```ts
 import { hrrToBpm, SessionState, interleavedShuffle, selectSongsForSegment } from "run-dj";
 
