@@ -2,6 +2,8 @@
 
 # run-dj
 
+[![part of soma](https://img.shields.io/badge/part%20of-soma-77c8d1)](https://github.com/drkostas/soma)
+
 HR → music BPM mapping + session shuffle engine.
 
 `run-dj` is the pure-logic core extracted from [Soma](https://github.com/drkostas/soma)'s live DJ daemon: given a runner's live heart rate, it computes the target music BPM for that effort, and given a candidate pool of songs it produces a session-aware shuffle that spreads same-artist songs evenly without clustering.
@@ -56,6 +58,11 @@ The TS package also exposes the segment-based playlist scorer (`bpmQuality`,
 `segments` (also `run-dj/segments`, since 0.6.0) is the segment model a run playlist is built against: segment types with their BPM and valence ranges, parsed workout steps to segments and repeat groups, and `segsForGenerate`, which decides which segments share a pool of songs. Ids come from the caller.
 
 Changes are listed in [the CHANGELOG](https://github.com/drkostas/run-dj/blob/main/typescript/CHANGELOG.md).
+
+## Related projects
+
+- [soma](https://github.com/drkostas/soma) is a self-hosted dashboard for Garmin, Hevy and Strava data.
+- [banister](https://github.com/drkostas/banister) models fitness and fatigue from training load and predicts race times.
 
 ## License
 
